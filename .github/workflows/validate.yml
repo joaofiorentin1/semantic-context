@@ -11,6 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r apps/validation/requirements.txt
-      - run: python3 apps/validation/lint.py
-      - run: python3 apps/skill/render/build.py --check
+      - run: pip install -r apps/validation/requirements-dev.txt
+      - run: make all
+      - name: Diagramas em dia
+        run: python3 docs/diagrams/generate.py && git diff --exit-code docs/diagrams

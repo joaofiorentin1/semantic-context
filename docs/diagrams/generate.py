@@ -2,6 +2,7 @@
 """Gera cada diagrama em dois formatos a partir da mesma especificação:
 .excalidraw (editável em excalidraw.com) e .svg (embutido no README)."""
 import json
+import zlib
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -88,8 +89,8 @@ def base(i, typ, x, y, w, h, **kw):
     e = {"id": i, "type": typ, "x": x, "y": y, "width": w, "height": h, "angle": 0,
          "strokeColor": "#495057", "backgroundColor": "transparent", "fillStyle": "solid",
          "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100,
-         "groupIds": [], "frameId": None, "roundness": None, "seed": abs(hash(i)) % 10**9,
-         "version": 1, "versionNonce": abs(hash(i + "n")) % 10**9, "isDeleted": False,
+         "groupIds": [], "frameId": None, "roundness": None, "seed": zlib.crc32(i.encode()),
+         "version": 1, "versionNonce": zlib.crc32((i + "n").encode()), "isDeleted": False,
          "boundElements": [], "updated": 1, "link": None, "locked": False}
     e.update(kw)
     return e
