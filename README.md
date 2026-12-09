@@ -19,6 +19,8 @@ nenhuma semântica, e a falha não aparece como erro: aparece como um **número 
 | Regra de negócio fica na cabeça das pessoas | Artigos entram como contexto recuperado e citável |
 | Ninguém sabe a quem perguntar | `owners.yaml` nomeia quem aprova cada domínio |
 
+![Fluxo de uma pergunta, sem e com catálogo](docs/diagrams/with-vs-without.svg)
+
 O catálogo faz quatro trabalhos técnicos:
 
 1. **Desambiguação.** Mapeia termos em linguagem natural para uma única métrica ou entidade
@@ -54,12 +56,17 @@ apps/
 
 ## Modelo de entidades
 
-```
-termo do glossário --> métrica --> produto de dados (tabela)
-                          ^                ^
-                 query verificada ---------+
-
-artigo --(menciona)--> termo | métrica | produto
+```mermaid
+flowchart TD
+    T["Termo do glossário<br/>glossary.yaml"] --> M["Métrica<br/>metrics/*.yaml"]
+    T --> P["Produto de dados<br/>products/*.yaml"]
+    M --> P
+    Q["Query verificada<br/>queries/*.yaml"] --> M
+    Q --> P
+    A["Artigo<br/>context/articles/*.md"] -. menciona .-> T
+    A -. menciona .-> M
+    A -. menciona .-> P
+    P --> W[("Tabela no warehouse")]
 ```
 
 O linter confere toda referência: termo apontando para métrica inexistente, query com métrica não
@@ -81,11 +88,49 @@ python3 apps/skill/render/build.py --check   # falha se o dist/ estiver desatual
 3. Cadastre métricas e produtos com `status: proposed` e abra um PR.
 4. Quem é responsável pelo domínio troca para `approved`. Só `approved` vale como autoridade.
 
+```mermaid
+stateDiagram-v2
+    direction TB
+    [*] --> proposed: PR aberto
+    proposed --> proposed: lint falha ou revisão pede ajuste
+    proposed --> approved: responsável aprova e faz merge
+    approved --> proposed: definição muda
+    approved --> [*]: item aposentado
+```
+
+![Fluxo de governança](docs/diagrams/governance-flow.svg)
+
+## Diagramas
+
+Os diagramas em `docs/diagrams/` saem de uma única especificação em `generate.py`, nos formatos
+`.svg` (embutido neste README) e `.excalidraw` (editável: abra em https://excalidraw.com). Para
+regerar: `python3 docs/diagrams/generate.py`. Os blocos Mermaid acima são renderizados pelo GitHub.
+
 ## Contrato com o cliente de IA
 
 A skill manda o modelo, nesta ordem: resolver os termos pelo glossário, buscar a definição da
 métrica e do produto, preferir uma query verificada quando houver, e só então escrever SQL novo
 usando a expressão e os filtros declarados. Ele deve informar qual métrica e qual produto usou.
+
+```mermaid
+sequenceDiagram
+    actor U as Pessoa
+    participant C as Cliente de IA (skill)
+    participant K as Catálogo
+    participant W as Warehouse
+    U->>C: "Qual a receita do mês?"
+    C->>K: catalog.search("receita")
+    K-->>C: termo receita -> metric net_revenue
+    C->>K: catalog.get(net_revenue)
+    K-->>C: expressão, filtros, granularidade, ressalvas, produto
+    alt existe query verificada
+        C->>W: executa a query verificada sem alterar
+    else não existe
+        C->>W: SQL novo com a expressão e os filtros declarados
+    end
+    W-->>C: resultado
+    C-->>U: número + métrica + produto + período + ressalvas
+```
 
 ## Licença
 
