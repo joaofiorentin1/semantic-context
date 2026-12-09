@@ -1,0 +1,4 @@
+# capacidade -> nome da tool no servidor MCP do cliente de destino
+catalog.search: mcp__catalog__search
+catalog.get: mcp__catalog__get
+warehouse.query: mcp__warehouse__query

@@ -1,0 +1,6 @@
+domain: example_sales
+owners:
+  - handle: lider-analytics-vendas
+    role: owner
+  - handle: engenheiro-dados-vendas
+    role: maintainer

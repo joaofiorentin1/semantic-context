@@ -1,0 +1,15 @@
+name: orders
+description: Uma linha por pedido, confirmado ou cancelado. Fonte canônica das métricas de vendas.
+table: analytics.sales.orders
+grain: uma linha por order_id
+freshness: hourly
+owner: lider-analytics-vendas
+columns:
+  - {name: order_id, type: STRING, description: Chave primária.}
+  - {name: customer_id, type: STRING, description: Chave estrangeira para customers.}
+  - {name: status, type: STRING, description: "confirmed | cancelled | pending."}
+  - {name: gross_amount, type: NUMERIC, description: Antes de desconto e estorno, sem imposto.}
+  - {name: discount_amount, type: NUMERIC, description: Desconto total aplicado.}
+  - {name: refunded_amount, type: NUMERIC, description: Soma dos estornos, atualizada a cada estorno.}
+  - {name: ordered_at, type: TIMESTAMP, description: Momento da confirmação, em UTC.}
+status: approved

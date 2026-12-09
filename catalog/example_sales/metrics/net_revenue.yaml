@@ -1,0 +1,13 @@
+name: net_revenue
+description: Valor do pedido depois de descontos e estornos, sem imposto e sem frete.
+expression: SUM(gross_amount - discount_amount - refunded_amount)
+product: orders
+grain: order
+time_dimension: ordered_at
+filters:
+  - status = 'confirmed'
+unit: BRL
+owner: lider-analytics-vendas
+caveats:
+  - O estorno é atribuído à data do pedido original, não à data do estorno.
+status: approved

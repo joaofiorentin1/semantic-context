@@ -1,0 +1,12 @@
+terms:
+  - term: receita
+    synonyms: [faturamento, vendas, revenue]
+    definition: Neste domínio, "receita" significa receita líquida, salvo indicação em contrário.
+    metric: net_revenue
+  - term: vendas brutas
+    synonyms: [gmv, valor bruto de vendas]
+    definition: Valor do pedido antes de descontos e estornos.
+    metric: gross_sales
+  - term: pedido
+    definition: Compra confirmada. Carrinhos e checkouts abandonados não são pedidos.
+    product: orders

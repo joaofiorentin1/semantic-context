@@ -1,0 +1,12 @@
+name: net_revenue_by_month
+question: Qual a receita líquida por mês?
+metrics: [net_revenue]
+product: orders
+sql: |
+  SELECT DATE_TRUNC(ordered_at, MONTH) AS month,
+         SUM(gross_amount - discount_amount - refunded_amount) AS net_revenue
+  FROM analytics.sales.orders
+  WHERE status = 'confirmed'
+  GROUP BY month
+  ORDER BY month
+status: approved

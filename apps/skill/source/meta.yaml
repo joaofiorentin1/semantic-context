@@ -1,0 +1,5 @@
+name: catalog-research
+description: >
+  Responde perguntas de negócio sobre dados usando o catálogo curado. Use quando a pessoa perguntar
+  o que uma métrica significa, qual tabela usar ou pedir um número. Resolve os termos, lê a
+  definição da métrica e do produto, prefere query verificada e só então escreve SQL.

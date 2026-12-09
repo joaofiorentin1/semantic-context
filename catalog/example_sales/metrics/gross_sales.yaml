@@ -1,0 +1,11 @@
+name: gross_sales
+description: Valor do pedido antes de descontos e estornos, sem imposto e sem frete.
+expression: SUM(gross_amount)
+product: orders
+grain: order
+time_dimension: ordered_at
+filters:
+  - status = 'confirmed'
+unit: BRL
+owner: lider-analytics-vendas
+status: approved
