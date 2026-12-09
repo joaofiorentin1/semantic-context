@@ -4,13 +4,31 @@
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 
-Camada semântica **como código**: um catálogo versionado e revisado do significado de negócio
-(métricas, glossário, queries verificadas, produtos de dados e artigos) que a IA lê antes de tocar
-no data warehouse.
+## O que é
+
+Uma IA que responde perguntas sobre os dados de uma empresa precisa saber **o que cada palavra
+significa**. "Receita" é o valor bruto ou o líquido? "Pedido" inclui carrinhos abandonados? Sem
+essas respostas, ela adivinha, e quando erra não avisa: entrega um número que parece certo.
+
+Este projeto é o **dicionário oficial** que resolve isso. Ele guarda, em arquivos de texto
+versionados e revisados por pessoas:
+
+- o **significado** de cada termo de negócio (o glossário);
+- a **conta exata** por trás de cada número (as métricas);
+- **qual tabela** é a fonte confiável e o que cada coluna guarda (os produtos de dados);
+- **perguntas comuns** com a resposta já testada e aprovada (as consultas verificadas);
+- as **regras de negócio** explicadas em texto (os artigos);
+- **quem responde** por cada área e aprova mudanças (os responsáveis).
+
+Antes de responder, a IA consulta o dicionário em vez de adivinhar, e diz qual definição usou.
+
+> **Não é técnico?** Comece por [Entenda em 5 minutos](docs/entenda-em-5-minutos.md): explica o
+> problema com um exemplo, o que muda na prática, quem faz o quê e traz um glossário.
 
 > Todos os nomes e dados deste repositório são fictícios (domínio `example_sales`).
 
 **Conteúdo**
+[O que é](#o-que-é) ·
 [Por que catalogar](#por-que-catalogar-dados-para-guiar-a-ia) ·
 [Como funciona](#como-funciona) ·
 [Começando](#começando) ·
@@ -20,6 +38,8 @@ no data warehouse.
 ---
 
 ## Por que catalogar dados para guiar a IA
+
+*Esta seção em diante é mais técnica.*
 
 Um LLM que recebe só o schema precisa adivinhar o significado. Nome de coluna carrega quase
 nenhuma semântica, e a falha não aparece como erro: aparece como um **número plausível e errado**.
@@ -102,6 +122,7 @@ docs/                   arquitetura e diagramas
 
 ## Documentação
 
+- [Entenda em 5 minutos](docs/entenda-em-5-minutos.md): para quem não é da área técnica
 - [Arquitetura](docs/arquitetura.md): entidades, contrato, governança, skill e diagramas
 - [Guia de contribuição](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
