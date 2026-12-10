@@ -69,21 +69,15 @@ que dá para derivar do código. Cure à mão só o que máquina não infere: **
 ## Como funciona
 
 ```mermaid
-sequenceDiagram
-    actor U as Pessoa
-    participant C as Cliente de IA (skill)
-    participant K as Catálogo
-    participant W as Warehouse
-    U->>C: "Qual a receita do mês?"
-    C->>K: busca o termo "receita"
-    K-->>C: métrica net_revenue + produto orders
-    alt existe query verificada
-        C->>W: executa a query sem alterar
-    else não existe
-        C->>W: SQL novo com a expressão declarada
-    end
-    W-->>C: resultado
-    C-->>U: número + métrica + produto + período + ressalvas
+flowchart TD
+    A["1. A pessoa pergunta<br/>'Qual a receita do mês?'"] --> B["2. A IA procura 'receita' no catálogo"]
+    B --> C["3. O catálogo responde:<br/>receita = métrica net_revenue<br/>(receita líquida, tabela orders)"]
+    C --> D{"4. Já existe uma query<br/>aprovada para essa pergunta?"}
+    D -->|Sim| E["5a. A IA roda a query aprovada,<br/>sem mudar nada"]
+    D -->|Não| F["5b. A IA escreve o SQL usando<br/>a conta definida no catálogo"]
+    E --> G["6. O banco de dados devolve o número"]
+    F --> G
+    G --> H["7. A IA responde com o número<br/>e diz qual métrica, tabela e período usou"]
 ```
 
 Detalhes do modelo de entidades, do contrato com o cliente e da governança em

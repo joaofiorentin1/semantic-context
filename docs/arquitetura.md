@@ -72,23 +72,15 @@ métrica e do produto, preferir uma query verificada quando houver, e só então
 usando a expressão e os filtros declarados. Ele informa qual métrica e qual produto usou.
 
 ```mermaid
-sequenceDiagram
-    actor U as Pessoa
-    participant C as Cliente de IA (skill)
-    participant K as Catálogo
-    participant W as Warehouse
-    U->>C: "Qual a receita do mês?"
-    C->>K: catalog.search("receita")
-    K-->>C: termo receita -> metric net_revenue
-    C->>K: catalog.get(net_revenue)
-    K-->>C: expressão, filtros, granularidade, ressalvas, produto
-    alt existe query verificada
-        C->>W: executa a query verificada sem alterar
-    else não existe
-        C->>W: SQL novo com a expressão e os filtros declarados
-    end
-    W-->>C: resultado
-    C-->>U: número + métrica + produto + período + ressalvas
+flowchart TD
+    A["1. A pessoa pergunta<br/>'Qual a receita do mês?'"] --> B["2. A IA procura 'receita' no catálogo"]
+    B --> C["3. O catálogo responde:<br/>receita = métrica net_revenue<br/>(receita líquida, tabela orders)"]
+    C --> D{"4. Já existe uma query<br/>aprovada para essa pergunta?"}
+    D -->|Sim| E["5a. A IA roda a query aprovada,<br/>sem mudar nada"]
+    D -->|Não| F["5b. A IA escreve o SQL usando<br/>a conta definida no catálogo"]
+    E --> G["6. O banco de dados devolve o número"]
+    F --> G
+    G --> H["7. A IA responde com o número<br/>e diz qual métrica, tabela e período usou"]
 ```
 
 ## Governança
